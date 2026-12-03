@@ -15,11 +15,32 @@
 <div id="pano"></div>
 <script>
   pannellum.viewer('pano', {
-    type: 'equirectangular',
-    panorama: 'vista3.jpg',
-    autoLoad: true,
-    showControls: true,
-    hfov: 100
+    default: {
+      firstScene: 'vista3',
+      autoLoad: true,
+      showControls: true,
+      sceneFadeDuration: 900,
+      hfov: 100
+    },
+    scenes: {
+      vista3: {
+        type: 'equirectangular',
+        panorama: 'vista3.jpg',
+        hotSpots: [
+          // Punto en las gradas: lleva a la vista 2
+          { pitch: 1.5, yaw: -169, type: 'scene', text: 'Voir depuis les gradins', sceneId: 'vista2' }
+        ]
+      },
+      vista2: {
+        type: 'equirectangular',
+        panorama: 'vista2.jpg',
+        yaw: 15,
+        hotSpots: [
+          // Punto en la cancha: regresa a la vista 3
+          { pitch: -12, yaw: 15, type: 'scene', text: 'Retour au terrain', sceneId: 'vista3', targetYaw: -169 }
+        ]
+      }
+    }
   });
 </script>
 </body>
